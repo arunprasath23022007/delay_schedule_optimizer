@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results | ScheduleIQ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+    <a class="brand" href="{{ url_for('dashboard') }}">ScheduleIQ</a>
+
+    <nav class="nav-links">
+        <a class="btn btn-secondary" href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a class="btn btn-secondary" href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <div class="page-header">
+        <div>
+            <h1>Analysis Results</h1>
+            <p class="page-subtitle">
+                File: {{ filename }}
+            </p>
+            <p class="page-subtitle">
+                Analysis type: {{ result.file_type }}
+            </p>
+        </div>
+    </div>
+
+    <section class="results-grid">
+
+        <div class="result-card">
+            <span class="label">Records or Words Analyzed</span>
+            <div class="value">
+                {{ result.get('cleaned_count', result.get('word_count', 0)) }}
+            </div>
+        </div>
+
+        {% if 'delayed_count' in result and result.file_type in ['CSV task dataset', 'Excel task dataset (.xlsx)', 'JSON task dataset'] %}
+        <div class="result-card">
+            <span class="label">Delayed Tasks</span>
+            <div class="value">{{ result.delayed_count }}</div>
+        </div>
+
+        <div class="result-card">
+            <span class="label">On-Schedule Tasks</span>
+            <div class="value">{{ result.on_schedule_count }}</div>
+        </div>
+
+        <div class="result-card">
+            <span class="label">Delay Rate</span>
+            <div class="value">{{ result.delay_rate }}%</div>
+        </div>
+
+        <div class="result-card">
+            <span class="label">Average Delay</span>
+            <div class="value">{{ result.average_delay }} days</div>
+        </div>
+
+        <div class="result-card">
+            <span class="label">Duplicate Rows Removed</span>
+            <div class="value">{{ result.duplicates_removed }}</div>
+        </div>
+
+        <div class="result-card">
+            <span class="label">Invalid Rows Removed</span>
+            <div class="value">{{ result.invalid_rows_removed }}</div>
+        </div>
+        {% endif %}
+
+        {% if 'word_count' in result %}
+        <div class="result-card">
+            <span class="label">Total Words</span>
+            <div class="value">{{ result.word_count }}</div>
+        </div>
+
+        <div class="result-card">
+            <span class="label">Unique Words</span>
+            <div class="value">{{ result.unique_words }}</div>
+        </div>
+        {% endif %}
+
+        {% if 'page_count' in result %}
+        <div class="result-card">
+            <span class="label">PDF Pages</span>
+            <div class="value">{{ result.page_count }}</div>
+        </div>
+        {% endif %}
+
+        {% if 'json_records' in result %}
+        <div class="result-card">
+            <span class="label">JSON Records</span>
+            <div class="value">{{ result.json_records }}</div>
+        </div>
+        {% endif %}
+
+    </section>
+
+    {% if result.get('top_words') %}
+    <section class="content-card">
+        <h2>Most Frequent Words</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Word</th>
+                        <th>Frequency</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for word, count in result.top_words %}
+                    <tr>
+                        <td>{{ word }}</td>
+                        <td>{{ count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if result.get('category_delays') %}
+    <section class="content-card">
+        <h2>Delays by Category</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Delayed Tasks</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for category, count in result.category_delays.items() %}
+                    <tr>
+                        <td>{{ category }}</td>
+                        <td>{{ count }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+    {% endif %}
+
+    {% if result.get('text_preview') %}
+    <section class="content-card">
+        <h2>Extracted Text Preview</h2>
+        <pre style="white-space: pre-wrap; overflow-wrap: anywhere;">{{ result.text_preview }}</pre>
+    </section>
+    {% endif %}
+
+    <div class="results-actions">
+        <a class="btn btn-primary"
+           href="{{ url_for('download_results') }}">
+            Download Analysis Results
+        </a>
+
+        <a class="btn btn-secondary"
+           href="{{ url_for('upload_file') }}">
+            Upload Another File
+        </a>
+
+        <a class="btn btn-secondary"
+           href="{{ url_for('dashboard') }}">
+            Back to Dashboard
+        </a>
+    </div>
+
+</main>
+</body>
+</html>

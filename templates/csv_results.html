@@ -1,0 +1,268 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScheduleIQ - Analysis Results</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6fc;
+            color: #252943;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+        }
+
+        .header {
+            background: linear-gradient(120deg, #6558d3, #8176ef);
+            color: white;
+            padding: 28px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+        }
+
+        .header h1 {
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .card {
+            background: white;
+            padding: 23px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            border: 1px solid #e8eaf2;
+        }
+
+        .card h2 {
+            font-size: 19px;
+            margin-bottom: 18px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .stat {
+            padding: 18px;
+            background: #f8f7ff;
+            border-radius: 10px;
+        }
+
+        .stat p {
+            color: #777e93;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .stat h3 {
+            font-size: 25px;
+            color: #6558d3;
+            overflow-wrap: anywhere;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 400px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #eceef5;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f7f8fc;
+        }
+
+        .message {
+            padding: 16px;
+            background: #f0efff;
+            border-left: 4px solid #6558d3;
+            border-radius: 7px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #6558d3;
+            color: white;
+            text-decoration: none;
+            padding: 12px 17px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .secondary {
+            background: #eae8ff;
+            color: #5145b0;
+        }
+
+        .empty {
+            color: #777e93;
+            line-height: 1.7;
+        }
+
+        pre {
+            background: #f7f8fc;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 650px) {
+            body {
+                padding: 12px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<main class="container">
+
+    <section class="header">
+        <h1>ScheduleIQ Analysis Results</h1>
+        <p>Uploaded file: <strong>{{ filename }}</strong></p>
+        <p>Review the dataset analysis and scheduling insights below.</p>
+    </section>
+
+    <section class="card">
+        <h2>Dataset Summary</h2>
+
+        <div class="stats">
+            <div class="stat">
+                <p>Rows Analyzed</p>
+                <h3>
+                    {{ result.get('row_count', result.get('total_rows', 0)) }}
+                </h3>
+            </div>
+
+            <div class="stat">
+                <p>Columns Detected</p>
+                <h3>
+                    {{ result.get('column_count', result.get('total_columns', 0)) }}
+                </h3>
+            </div>
+
+            <div class="stat">
+                <p>Delayed Tasks</p>
+                <h3>
+                    {{ result.get('delayed_tasks', result.get('delayed_count', 'N/A')) }}
+                </h3>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Analysis Details</h2>
+
+        {% if result.get('columns') %}
+            <p style="margin-bottom: 12px;">
+                <strong>Detected columns</strong>
+            </p>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Column Name</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for column in result.get('columns', []) %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td>{{ column }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p class="empty">
+                No column list was provided by the file analyzer.
+            </p>
+        {% endif %}
+    </section>
+
+    <section class="card">
+        <h2>Complete Analysis Report</h2>
+
+        <pre>{{ result | tojson(indent=2) }}</pre>
+    </section>
+
+    <section class="card">
+        <h2>Next Steps</h2>
+
+        <div class="message">
+            <strong>Schedule optimization:</strong>
+            To identify recurring delays, the dataset needs relevant task
+            information, such as task names, planned durations, actual
+            durations, or planned and actual dates. The analysis report
+            above displays the information returned by your file analyzer.
+        </div>
+
+        <div class="button-row">
+            <a href="{{ url_for('dashboard') }}" class="btn">
+                Back to Dashboard
+            </a>
+
+            <a href="{{ url_for('upload_file') }}" class="btn secondary">
+                Upload Another File
+            </a>
+
+            <a href="{{ url_for('download_results') }}" class="btn secondary">
+                Download Analysis Report
+            </a>
+        </div>
+    </section>
+
+</main>
+</body>
+</html>
+```

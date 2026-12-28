@@ -1,0 +1,21 @@
+﻿task_id,task_name,category,priority,assigned_to,planned_start,planned_end,actual_start,actual_end,delay_days,status
+1,Prepare project proposal,Documentation,High,Arun,2026-01-05,2026-01-08,2026-01-05,2026-01-08,0,On Schedule
+2,Collect requirements,Planning,High,Kavya,2026-01-06,2026-01-10,2026-01-06,2026-01-13,3,Delayed
+3,Design database schema,Development,High,Arun,2026-01-11,2026-01-14,2026-01-12,2026-01-17,3,Delayed
+4,Create login page,Development,Medium,Karthik,2026-01-15,2026-01-19,2026-01-15,2026-01-19,0,On Schedule
+5,Build task entry form,Development,Medium,Karthik,2026-01-20,2026-01-24,2026-01-21,2026-01-28,4,Delayed
+6,Prepare sample dataset,Data,High,Kavya,2026-01-21,2026-01-25,2026-01-21,2026-01-25,0,On Schedule
+7,Clean missing values,Data,Medium,Arun,2026-01-26,2026-01-29,2026-01-27,2026-02-02,4,Delayed
+8,Analyze recurring delays,Analysis,High,Arun,2026-02-03,2026-02-07,2026-02-03,2026-02-11,4,Delayed
+9,Create dashboard charts,Visualization,Medium,Kavya,2026-02-08,2026-02-12,2026-02-08,2026-02-12,0,On Schedule
+10,Test CSV upload,Testing,High,Karthik,2026-02-13,2026-02-16,2026-02-14,2026-02-20,4,Delayed
+11,Fix validation errors,Testing,High,Karthik,2026-02-17,2026-02-20,2026-02-17,2026-02-20,0,On Schedule
+12,Write project report,Documentation,Medium,Kavya,2026-02-21,2026-02-26,2026-02-22,2026-03-02,4,Delayed
+13,Review faculty feedback,Planning,Low,Arun,2026-03-03,2026-03-05,2026-03-03,2026-03-05,0,On Schedule
+14,Integrate analysis module,Development,High,Arun,2026-03-06,2026-03-12,2026-03-07,2026-03-17,5,Delayed
+15,Final system testing,Testing,High,Karthik,2026-03-18,2026-03-22,2026-03-18,2026-03-22,0,On Schedule
+16,Prepare presentation slides,Documentation,Medium,Kavya,2026-03-23,2026-03-26,2026-03-24,2026-03-30,4,Delayed
+17,Deploy demo application,Deployment,High,Arun,2026-03-27,2026-03-31,2026-03-27,2026-03-31,0,On Schedule
+18,Collect user feedback,Review,Low,Karthik,2026-04-01,2026-04-04,2026-04-02,2026-04-07,3,Delayed
+19,Update documentation,Documentation,Medium,Kavya,2026-04-05,2026-04-08,2026-04-05,2026-04-08,0,On Schedule
+20,Prepare final submission,Documentation,High,Arun,2026-04-09,2026-04-13,2026-04-10,2026-04-17,4,Delayed

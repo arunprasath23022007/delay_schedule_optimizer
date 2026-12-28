@@ -1,0 +1,46 @@
+task_id,task_name,category,priority,estimated_hours,actual_hours,start_date,due_date,completed_date,status,interruptions,energy_level,notes
+T001,Prepare FDS presentation,Academic,High,3.0,4.5,2026-08-01,2026-08-04,2026-08-05,Completed,2,Medium,Slides needed extra revisions
+T002,Complete Python lab record,Academic,High,2.0,2.5,2026-08-02,2026-08-05,2026-08-05,Completed,1,High,Finished on deadline
+T003,Read AI search algorithms,Study,Medium,1.5,2.0,2026-08-03,2026-08-06,2026-08-07,Completed,2,Medium,Needed more examples
+T004,Build Flask dashboard,Project,High,5.0,8.0,2026-08-04,2026-08-10,2026-08-13,Completed,4,Medium,Debugging took longer than expected
+T005,Revise C++ loops,Study,Medium,1.0,1.0,2026-08-05,2026-08-07,2026-08-07,Completed,0,High,Focused study session
+T006,Submit statistics assignment,Academic,High,2.0,3.0,2026-08-06,2026-08-09,2026-08-10,Completed,2,Medium,Formatting and checking
+T007,Organize project CSV data,Project,Medium,2.0,2.5,2026-08-07,2026-08-11,2026-08-12,Completed,1,High,Some missing values
+T008,Practice English speaking,Personal,Low,0.5,0.5,2026-08-08,2026-08-08,2026-08-08,Completed,0,High,Short daily practice
+T009,Create AI assignment diagrams,Academic,Medium,2.0,3.5,2026-08-09,2026-08-12,2026-08-14,Completed,3,Medium,Diagram revisions
+T010,Study data preprocessing,Study,High,2.0,3.0,2026-08-10,2026-08-13,2026-08-14,Completed,2,Medium,Learned new cleaning methods
+T011,Fix Flask routing issue,Project,High,2.0,4.0,2026-08-11,2026-08-14,2026-08-17,Completed,4,Low,Unexpected template path error
+T012,Read Tamil story,Personal,Low,0.5,0.5,2026-08-12,2026-08-12,2026-08-12,Completed,0,High,Kept routine
+T013,Prepare NPTEL revision notes,Study,High,3.0,4.0,2026-08-13,2026-08-17,2026-08-18,Completed,2,Medium,Too many topics in one session
+T014,Make bar chart for project,Project,Medium,1.5,2.0,2026-08-14,2026-08-18,2026-08-18,Completed,1,High,Chart completed
+T015,Complete OOP class notes,Study,Medium,2.0,2.5,2026-08-15,2026-08-19,2026-08-20,Completed,1,Medium,Needed practice
+T016,Write project abstract,Project,High,1.5,2.0,2026-08-16,2026-08-19,2026-08-20,Completed,1,High,Reviewed by teammate
+T017,Practice C++ functions,Study,Medium,1.0,1.5,2026-08-17,2026-08-20,2026-08-21,Completed,2,Medium,Interrupted by phone
+T018,Prepare lab viva questions,Academic,High,2.5,3.5,2026-08-18,2026-08-22,2026-08-24,Completed,3,Medium,More questions than planned
+T019,Update project README,Project,Low,1.0,1.0,2026-08-19,2026-08-22,2026-08-22,Completed,0,High,Simple update
+T020,Study probability basics,Study,Medium,1.5,2.0,2026-08-20,2026-08-23,2026-08-24,Completed,1,Medium,Revised formulas
+T021,Create project login page,Project,High,3.0,5.5,2026-08-21,2026-08-26,2026-08-29,Completed,3,Medium,CSS and validation took time
+T022,Complete English reading,Personal,Low,0.5,0.5,2026-08-22,2026-08-22,2026-08-22,Completed,0,High,Daily habit
+T023,Revise BFS and UCS,Study,High,2.0,2.5,2026-08-23,2026-08-26,2026-08-27,Completed,1,Medium,Compared examples
+T024,Clean missing CSV values,Project,Medium,2.0,3.0,2026-08-24,2026-08-28,2026-08-30,Completed,2,Medium,Missing dates required checking
+T025,Prepare faculty review slides,Academic,High,3.0,4.5,2026-08-25,2026-08-30,2026-09-01,Completed,3,Medium,Added architecture diagram
+T026,Practice matplotlib plots,Study,Medium,1.5,2.0,2026-08-26,2026-08-29,2026-08-30,Completed,1,High,Plot labels needed correction
+T027,Test task creation form,Project,High,2.0,3.5,2026-08-27,2026-09-01,2026-09-03,Completed,2,Medium,Validation bug
+T028,Revise data structures,Study,Medium,2.0,2.0,2026-08-28,2026-09-01,2026-09-01,Completed,0,High,Finished as estimated
+T029,Write literature survey,Academic,High,4.0,6.0,2026-08-29,2026-09-04,2026-09-08,Completed,3,Medium,Sources took time
+T030,Update dashboard charts,Project,Medium,2.0,3.0,2026-08-30,2026-09-04,2026-09-06,Completed,2,Medium,Adjusted chart data
+T031,Practice interview questions,Career,Medium,1.0,1.5,2026-09-01,2026-09-04,2026-09-05,Completed,1,Medium,Needs regular practice
+T032,Study regression basics,Study,High,2.0,3.0,2026-09-02,2026-09-06,2026-09-07,Completed,2,Medium,Concepts needed repetition
+T033,Test CSV upload feature,Project,High,2.5,4.0,2026-09-03,2026-09-08,2026-09-10,Completed,3,Medium,Wrong column names initially
+T034,Finish assignment references,Academic,Medium,1.0,1.5,2026-09-04,2026-09-08,2026-09-09,Completed,1,High,Citation formatting
+T035,Review weekly progress,Personal,Low,0.5,0.5,2026-09-05,2026-09-05,2026-09-05,Completed,0,High,Weekly reflection
+T036,Plan next project sprint,Project,Medium,1.0,1.5,2026-09-06,2026-09-09,2026-09-10,Completed,1,Medium,Tasks were too broad
+T037,Study classification models,Study,High,2.5,3.5,2026-09-07,2026-09-12,2026-09-14,Completed,2,Medium,Compared model outputs
+T038,Prepare final demo script,Project,High,2.0,3.5,2026-09-08,2026-09-12,2026-09-15,Completed,3,Medium,Rehearsal identified issues
+T039,Complete weekly coding practice,Study,Medium,1.5,2.0,2026-09-09,2026-09-12,2026-09-13,Completed,1,High,Needed extra debugging
+T040,Review time-management habits,Personal,Low,1.0,1.0,2026-09-10,2026-09-13,2026-09-13,Completed,0,High,Weekly review
+T041,Finish recurring delay analysis module,Project,High,3.0,,2026-10-28,2026-10-30,,Pending,2,Medium,Use the historical task records to detect delay patterns
+T042,Prepare FDS review explanation,Academic,High,2.0,,2026-10-28,2026-10-29,,Pending,1,High,"Explain abstract, introduction, and Module 1"
+T043,Practice C++ OOP concepts,Study,Medium,1.5,,2026-10-28,2026-11-01,,Pending,1,Medium,"Revise classes, objects, and functions"
+T044,Improve project dashboard UI,Project,Medium,2.5,,2026-10-29,2026-11-03,,Pending,2,Medium,Review charts and mobile layout
+T045,Read English for 20 minutes,Personal,Low,0.5,,2026-10-28,2026-10-28,,Pending,0,High,Daily communication habit

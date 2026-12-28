@@ -1,0 +1,56 @@
+import pandas as pd
+
+# Load the CSV dataset
+df = pd.read_csv("tasks_dataset.csv")
+
+print("Original Dataset:")
+print(df.head())
+
+# Display dataset information
+print("\nDataset Information:")
+df.info()
+
+# Check missing values
+print("\nMissing Values:")
+print(df.isnull().sum())
+
+# Remove duplicate records
+df = df.drop_duplicates()
+
+# Convert numeric columns
+numeric_columns = ["Estimated_Days", "Actual_Days"]
+
+for column in numeric_columns:
+    df[column] = pd.to_numeric(df[column], errors="coerce")
+
+# Remove rows missing essential duration values
+df = df.dropna(subset=numeric_columns)
+
+# Ensure durations are valid
+df = df[
+    (df["Estimated_Days"] > 0) &
+    (df["Actual_Days"] >= 0)
+].copy()
+
+# Create a delay feature
+df["Delay_Days"] = (
+    df["Actual_Days"] - df["Estimated_Days"]
+).clip(lower=0)
+
+# Create a delay status
+df["Delay_Status"] = df["Delay_Days"].apply(
+    lambda days: "Delayed" if days > 0 else "On Schedule"
+)
+
+# Calculate delay percentage
+df["Delay_Rate"] = (
+    df["Delay_Days"] / df["Estimated_Days"]
+) * 100
+
+# Save the preprocessed dataset
+df.to_csv("preprocessed_tasks.csv", index=False)
+
+print("\nPreprocessed Dataset:")
+print(df.head())
+
+print("\nPreprocessed dataset saved successfully!")

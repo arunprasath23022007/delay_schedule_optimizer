@@ -1,0 +1,733 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ScheduleIQ | Sign In</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --background: #080d1b;
+            --panel: #10182b;
+            --border: rgba(255, 255, 255, 0.09);
+            --muted: #8996b0;
+            --text: #f5f7ff;
+            --accent: #7c6cff;
+            --cyan: #55d6e8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "DM Sans", sans-serif;
+            background: var(--background);
+            color: var(--text);
+        }
+
+        button, input {
+            font: inherit;
+        }
+
+        .page {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            min-height: 100vh;
+        }
+
+        /* Left branding section */
+
+        .brand-panel {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 42px 8%;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 15% 20%, rgba(124,108,255,.19), transparent 38%),
+                radial-gradient(ellipse at 85% 75%, rgba(45,190,220,.11), transparent 35%),
+                #0b1122;
+            border-right: 1px solid var(--border);
+        }
+
+        .brand-panel::before {
+            content: "";
+            position: absolute;
+            width: 470px;
+            height: 470px;
+            border: 1px solid rgba(124,108,255,.18);
+            border-radius: 50%;
+            top: 24%;
+            left: -180px;
+            box-shadow:
+                0 0 0 55px rgba(124,108,255,.025),
+                0 0 0 110px rgba(124,108,255,.02);
+            pointer-events: none;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .brand-icon {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #8878ff, #4d8bff);
+            box-shadow: 0 8px 30px rgba(103, 104, 255, .28);
+            font-size: 24px;
+            font-weight: 800;
+        }
+
+        .brand-name {
+            font-family: "Manrope", sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -.8px;
+        }
+
+        .brand-name span {
+            color: #9a8dff;
+        }
+
+        .hero {
+            position: relative;
+            z-index: 1;
+            max-width: 570px;
+            margin: 45px 0;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 13px;
+            border: 1px solid rgba(124,108,255,.25);
+            border-radius: 30px;
+            background: rgba(124,108,255,.08);
+            color: #b7adff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .eyebrow-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #8d7cff;
+            box-shadow: 0 0 12px #8d7cff;
+        }
+
+        .hero h1 {
+            margin: 28px 0 20px;
+            font-family: "Manrope", sans-serif;
+            font-size: clamp(38px, 4.4vw, 65px);
+            line-height: 1.12;
+            letter-spacing: -2.8px;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            display: block;
+            background: linear-gradient(90deg, #a99cff, #63d5ed);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            max-width: 470px;
+            color: #9aa8c2;
+            font-size: 15px;
+            line-height: 1.9;
+        }
+
+        /* Decorative analytics card */
+
+        .analytics-card {
+            max-width: 440px;
+            margin-top: 38px;
+            padding: 22px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 17px;
+            background: rgba(17, 26, 47, .72);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 60px rgba(0,0,0,.12);
+        }
+
+        .analytics-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .analytics-heading p {
+            margin: 0;
+            color: #9aa8c2;
+            font-size: 12px;
+        }
+
+        .analytics-heading h3 {
+            margin: 6px 0 0;
+            font-size: 20px;
+        }
+
+        .live-badge {
+            padding: 7px 10px;
+            border-radius: 7px;
+            background: rgba(54,211,153,.1);
+            color: #5ce0ae;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .chart {
+            height: 86px;
+            display: flex;
+            align-items: end;
+            gap: 10px;
+            margin-top: 23px;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+            padding: 0 4px;
+        }
+
+        .bar {
+            flex: 1;
+            min-width: 8px;
+            border-radius: 5px 5px 0 0;
+            background: linear-gradient(180deg, #8b7cff, rgba(94,105,255,.2));
+            animation: grow .8s ease-out both;
+            transform-origin: bottom;
+        }
+
+        .bar:nth-child(1) { height: 34%; }
+        .bar:nth-child(2) { height: 49%; }
+        .bar:nth-child(3) { height: 40%; }
+        .bar:nth-child(4) { height: 70%; }
+        .bar:nth-child(5) { height: 56%; }
+        .bar:nth-child(6) { height: 82%; }
+        .bar:nth-child(7) { height: 64%; }
+        .bar:nth-child(8) { height: 94%; }
+
+        @keyframes grow {
+            from { transform: scaleY(.1); opacity: .3; }
+            to { transform: scaleY(1); opacity: 1; }
+        }
+
+        .chart-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            color: #71809c;
+            font-size: 10px;
+        }
+
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+            color: #67758f;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        /* Right login section */
+
+        .login-panel {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 42px 8%;
+            background:
+                radial-gradient(ellipse at 100% 0%, rgba(124,108,255,.07), transparent 36%),
+                #080d1b;
+        }
+
+        .login-box {
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .mobile-brand {
+            display: none;
+        }
+
+        .login-topline {
+            margin-bottom: 38px;
+        }
+
+        .login-topline .small-label {
+            color: #9b8cff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .login-topline h2 {
+            margin: 13px 0 10px;
+            font-family: "Manrope", sans-serif;
+            font-size: 34px;
+            line-height: 1.25;
+            letter-spacing: -1.3px;
+        }
+
+        .login-topline p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .field {
+            margin-bottom: 21px;
+        }
+
+        .field-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 9px;
+        }
+
+        .field label {
+            color: #dce3f4;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .input-wrap {
+            position: relative;
+        }
+
+        .input-wrap input {
+            width: 100%;
+            height: 51px;
+            padding: 0 15px;
+            border: 1px solid #26324b;
+            border-radius: 9px;
+            outline: none;
+            background: #0e1628;
+            color: #fff;
+            font-size: 13px;
+            transition: border-color .2s, box-shadow .2s;
+        }
+
+        .input-wrap input::placeholder {
+            color: #61708c;
+        }
+
+        .input-wrap input:focus {
+            border-color: #8273ff;
+            box-shadow: 0 0 0 3px rgba(124,108,255,.12);
+        }
+
+        .password-input {
+            padding-right: 68px !important;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 13px;
+            transform: translateY(-50%);
+            padding: 5px;
+            border: 0;
+            background: transparent;
+            color: #a9b5cb;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin: 3px 0 25px;
+            color: #9aa8c2;
+            font-size: 12px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .remember input {
+            accent-color: #8273ff;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 51px;
+            border: 0;
+            border-radius: 9px;
+            background: linear-gradient(100deg, #7665f5, #5978f5);
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 9px 25px rgba(93, 102, 245, .2);
+            transition: transform .2s, filter .2s;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1);
+        }
+
+        .login-button:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            padding: 12px 14px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 100, 120, .2);
+            border-radius: 8px;
+            background: rgba(255, 80, 100, .08);
+            color: #ff9ba9;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .security-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 23px;
+            color: #7786a0;
+            font-size: 11px;
+        }
+
+        .security-icon {
+            color: #65d6b1;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin: 28px 0 19px;
+            color: #596780;
+            font-size: 11px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: #202b40;
+        }
+
+        .demo-box {
+            padding: 14px 15px;
+            border: 1px solid #202c44;
+            border-radius: 9px;
+            background: rgba(17, 26, 47, .55);
+        }
+
+        .demo-box p {
+            margin: 0 0 8px;
+            color: #8493af;
+            font-size: 11px;
+        }
+
+        .demo-credentials {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            color: #cbd5e8;
+            font-size: 11px;
+        }
+
+        .demo-credentials strong {
+            color: #a99cff;
+            font-weight: 600;
+        }
+
+        .bottom-note {
+            margin-top: 34px;
+            text-align: center;
+            color: #586780;
+            font-size: 11px;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 900px) {
+            .page {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-panel {
+                display: none;
+            }
+
+            .login-panel {
+                min-height: 100vh;
+                padding: 35px 24px;
+            }
+
+            .login-box {
+                max-width: 420px;
+            }
+
+            .mobile-brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                margin-bottom: 45px;
+            }
+
+            .mobile-brand .brand-icon {
+                width: 40px;
+                height: 40px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .login-topline h2 {
+                font-size: 29px;
+            }
+
+            .login-panel {
+                padding: 28px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <section class="brand-panel">
+
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div class="brand-name">Schedule<span>IQ</span></div>
+        </div>
+
+        <div class="hero">
+
+            <div class="eyebrow">
+                <span class="eyebrow-dot"></span>
+                INTELLIGENT SCHEDULING PLATFORM
+            </div>
+
+            <h1>
+                Make every
+                <span>deadline count.</span>
+            </h1>
+
+            <p class="hero-description">
+                Turn task history into smarter schedules. Identify recurring
+                delays, understand workload patterns, and make data-driven
+                planning decisions with ScheduleIQ.
+            </p>
+
+            <div class="analytics-card">
+
+                <div class="analytics-heading">
+                    <div>
+                        <p>Schedule performance</p>
+                        <h3>Plan smarter. Deliver better.</h3>
+                    </div>
+
+                    <span class="live-badge">ANALYTICS</span>
+                </div>
+
+                <div class="chart" aria-label="Decorative schedule analytics chart">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </div>
+
+                <div class="chart-labels">
+                    <span>WEEK 01</span>
+                    <span>WEEK 02</span>
+                    <span>WEEK 03</span>
+                    <span>WEEK 04</span>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="brand-footer">
+            DATA-DRIVEN PLANNING · DELAY ANALYSIS · SCHEDULE OPTIMIZATION
+            <br>
+            © 2026 ScheduleIQ. Academic project prototype.
+        </div>
+
+    </section>
+
+
+    <section class="login-panel">
+
+        <div class="login-box">
+
+            <div class="mobile-brand">
+                <div class="brand-icon">S</div>
+                <div class="brand-name">Schedule<span>IQ</span></div>
+            </div>
+
+            <div class="login-topline">
+                <div class="small-label">WELCOME BACK</div>
+                <h2>Sign in to your workspace</h2>
+                <p>
+                    Enter your credentials to continue to your scheduling
+                    dashboard.
+                </p>
+            </div>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="error-message" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="{{ url_for('login') }}" method="POST">
+
+                <div class="field">
+                    <div class="field-heading">
+                        <label for="email">Email address</label>
+                    </div>
+
+                    <div class="input-wrap">
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="admin@example.com"
+                            autocomplete="username"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="field">
+                    <div class="field-heading">
+                        <label for="password">Password</label>
+                    </div>
+
+                    <div class="input-wrap">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="password-input"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            class="toggle-password"
+                            type="button"
+                            id="togglePassword"
+                        >
+                            SHOW
+                        </button>
+                    </div>
+                </div>
+
+                <div class="form-options">
+                    <label class="remember">
+                        <input type="checkbox" name="remember">
+                        Remember me
+                    </label>
+
+                    <span>Secure local demo</span>
+                </div>
+
+                <button class="login-button" type="submit">
+                    Sign in to ScheduleIQ &nbsp; →
+                </button>
+
+            </form>
+
+            <div class="security-note">
+                <span class="security-icon">●</span>
+                Local development environment
+            </div>
+
+            <div class="divider">DEMO ACCESS</div>
+
+            <div class="demo-box">
+                <p>Use these credentials to explore the prototype</p>
+
+                <div class="demo-credentials">
+                    <span>Email: <strong>admin@example.com</strong></span>
+                </div>
+
+                <div class="demo-credentials" style="margin-top: 8px;">
+                    <span>Password: <strong>admin123</strong></span>
+                </div>
+            </div>
+
+            <div class="bottom-note">
+                Built for intelligent task management and schedule analysis.
+                <br>
+                ScheduleIQ · Academic Project Prototype
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+<script>
+    const passwordInput = document.getElementById("password");
+    const toggleButton = document.getElementById("togglePassword");
+
+    toggleButton.addEventListener("click", function () {
+        const isPassword = passwordInput.type === "password";
+
+        passwordInput.type = isPassword ? "text" : "password";
+        toggleButton.textContent = isPassword ? "HIDE" : "SHOW";
+    });
+</script>
+
+</body>
+</html>
+```

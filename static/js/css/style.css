@@ -1,0 +1,731 @@
+
+/* ========================================
+   SCHEDULEIQ - MAIN STYLESHEET
+   ======================================== */
+
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --primary-light: #eef2ff;
+    --background: #f5f7fb;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --success: #15803d;
+    --success-bg: #dcfce7;
+    --danger: #dc2626;
+    --danger-bg: #fee2e2;
+    --warning: #b45309;
+    --warning-bg: #fef3c7;
+    --radius: 14px;
+    --shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--primary-dark);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* ========================================
+   GENERAL LAYOUT
+   ======================================== */
+
+.container,
+.dashboard-container,
+.page-container {
+    width: min(1200px, 92%);
+    margin: 0 auto;
+    padding: 30px 0;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+.page-header h1,
+.page-title {
+    margin: 0;
+    font-size: clamp(25px, 4vw, 34px);
+    font-weight: 750;
+    letter-spacing: -0.8px;
+}
+
+.subtitle,
+.page-subtitle {
+    margin: 6px 0 0;
+    color: var(--muted);
+}
+
+/* ========================================
+   NAVIGATION
+   ======================================== */
+
+.navbar,
+.topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.brand,
+.logo {
+    color: var(--primary);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ========================================
+   BUTTONS
+   ======================================== */
+
+.btn,
+button.btn,
+.upload-btn,
+.primary-btn,
+.secondary-btn,
+.danger-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 11px 18px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 650;
+    text-align: center;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.btn:hover,
+.upload-btn:hover,
+.primary-btn:hover,
+.secondary-btn:hover,
+.danger-btn:hover {
+    transform: translateY(-1px);
+}
+
+.btn-primary,
+.primary-btn,
+.upload-btn {
+    color: white;
+    background: var(--primary);
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.16);
+}
+
+.btn-primary:hover,
+.primary-btn:hover,
+.upload-btn:hover {
+    color: white;
+    background: var(--primary-dark);
+}
+
+.btn-secondary,
+.secondary-btn {
+    color: var(--text);
+    background: white;
+    border-color: var(--border);
+}
+
+.btn-secondary:hover,
+.secondary-btn:hover {
+    background: #f8fafc;
+}
+
+.btn-danger,
+.danger-btn {
+    color: white;
+    background: var(--danger);
+}
+
+.btn-danger:hover,
+.danger-btn:hover {
+    color: white;
+    background: #b91c1c;
+}
+
+.upload-btn {
+    margin: 8px 0;
+    padding: 13px 21px;
+}
+
+/* ========================================
+   DASHBOARD SUMMARY CARDS
+   ======================================== */
+
+.stats-grid,
+.stats-container,
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin: 25px 0 30px;
+}
+
+.stat-card,
+.summary-card,
+.dashboard-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 23px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover,
+.summary-card:hover,
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.09);
+}
+
+.stat-card h3,
+.summary-card h3,
+.dashboard-card h3 {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-card .number,
+.stat-card .value,
+.summary-card .number,
+.dashboard-card .number {
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--text);
+}
+
+.stat-card p,
+.summary-card p,
+.dashboard-card p {
+    margin-bottom: 0;
+    color: var(--muted);
+}
+
+/* ========================================
+   CONTENT PANELS
+   ======================================== */
+
+.card,
+.panel,
+.content-card,
+.table-container,
+.form-card,
+.upload-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+}
+
+.card h2,
+.panel h2,
+.content-card h2,
+.form-card h2,
+.upload-card h2 {
+    margin-top: 0;
+    font-size: 20px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+/* ========================================
+   FORMS AND INPUTS
+   ======================================== */
+
+form {
+    width: 100%;
+}
+
+.form-group,
+.input-group {
+    margin-bottom: 19px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--text);
+    font-weight: 650;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    color: var(--text);
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+input[type="file"] {
+    padding: 10px;
+    background: #f8fafc;
+}
+
+textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* ========================================
+   TABLES
+   ======================================== */
+
+.table-container {
+    padding: 0;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+thead {
+    background: #f8fafc;
+}
+
+th,
+td {
+    padding: 15px 18px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+th {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    font-size: 14px;
+}
+
+tbody tr:hover {
+    background: #fafaff;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========================================
+   STATUS LABELS
+   ======================================== */
+
+.badge,
+.status-badge,
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.status-delayed,
+.badge-danger {
+    color: var(--danger);
+    background: var(--danger-bg);
+}
+
+.status-on-time,
+.status-completed,
+.badge-success {
+    color: var(--success);
+    background: var(--success-bg);
+}
+
+.status-pending,
+.badge-warning {
+    color: var(--warning);
+    background: var(--warning-bg);
+}
+
+/* ========================================
+   FLASH MESSAGES
+   ======================================== */
+
+.flash,
+.alert,
+.flash-message {
+    padding: 13px 16px;
+    margin: 15px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+}
+
+.alert-success {
+    color: var(--success);
+    background: var(--success-bg);
+}
+
+.alert-danger,
+.alert-error {
+    color: var(--danger);
+    background: var(--danger-bg);
+}
+
+.alert-warning {
+    color: var(--warning);
+    background: var(--warning-bg);
+}
+
+/* ========================================
+   LOGIN PAGE
+   ======================================== */
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background:
+        radial-gradient(circle at top left, #e0e7ff, transparent 45%),
+        linear-gradient(135deg, #f8fafc, #eef2ff);
+}
+
+.login-container,
+.login-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 36px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(30, 41, 59, 0.12);
+}
+
+.login-container h1,
+.login-card h1 {
+    margin: 0 0 8px;
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.login-container p,
+.login-card p {
+    color: var(--muted);
+}
+
+.login-container button,
+.login-card button {
+    width: 100%;
+}
+
+/* ========================================
+   CSV UPLOAD PAGE
+   ======================================== */
+
+.upload-card {
+    max-width: 760px;
+    margin: 25px auto;
+    padding: 32px;
+}
+
+.upload-icon {
+    width: 66px;
+    height: 66px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+    border-radius: 16px;
+    background: var(--primary-light);
+    font-size: 32px;
+}
+
+.upload-area {
+    padding: 30px;
+    margin: 20px 0;
+    border: 2px dashed #a5b4fc;
+    border-radius: 14px;
+    background: #fafaff;
+    text-align: center;
+}
+
+.upload-area p {
+    color: var(--muted);
+}
+
+.requirements {
+    padding: 15px 18px;
+    margin: 20px 0;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.requirements strong {
+    color: var(--text);
+}
+
+.upload-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+/* ========================================
+   CSV ANALYSIS RESULTS
+   ======================================== */
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.result-card {
+    padding: 22px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.result-card .label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.result-card .value {
+    font-size: 29px;
+    font-weight: 800;
+}
+
+.result-card .description {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.results-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+/* ========================================
+   PROGRESS BAR
+   ======================================== */
+
+.progress {
+    height: 10px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #e2e8f0;
+}
+
+.progress-bar {
+    height: 100%;
+    border-radius: 20px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+
+/* ========================================
+   EMPTY STATE
+   ======================================== */
+
+.empty-state {
+    padding: 45px 20px;
+    color: var(--muted);
+    text-align: center;
+}
+
+.empty-state h3 {
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+/* ========================================
+   FOOTER
+   ======================================== */
+
+footer {
+    padding: 25px 15px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 900px) {
+    .stats-grid,
+    .stats-container,
+    .dashboard-cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .results-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .container,
+    .dashboard-container,
+    .page-container {
+        width: 92%;
+        padding: 20px 0;
+    }
+
+    .page-header {
+        align-items: flex-start;
+    }
+
+    .stats-grid,
+    .stats-container,
+    .dashboard-cards,
+    .results-grid,
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .stat-card,
+    .summary-card,
+    .dashboard-card {
+        padding: 19px;
+    }
+
+    .card,
+    .panel,
+    .content-card,
+    .upload-card,
+    .login-container,
+    .login-card {
+        padding: 20px;
+    }
+
+    .upload-actions,
+    .results-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .upload-actions .btn,
+    .upload-actions .upload-btn,
+    .results-actions .btn {
+        width: 100%;
+    }
+
+    .navbar,
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
